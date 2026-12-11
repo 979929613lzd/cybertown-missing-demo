@@ -1,0 +1,139 @@
+[gd_scene load_steps=2 format=3 uid="uid://cm0yi2d074t64"]
+
+[ext_resource type="Script" uid="uid://dk1f7x00sdtru" path="res://scripts/dialogue_ui.gd" id="1_dwk8m"]
+
+[node name="DialogueUI" type="CanvasLayer"]
+visible = false
+layer = 1
+script = ExtResource("1_dwk8m")
+
+[node name="Panel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -352.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"CaseDialogue"
+
+[node name="Content" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="Panel/Content"]
+layout_mode = 2
+
+[node name="NPCName" type="Label" parent="Panel/Content/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+
+[node name="NPCTitle" type="Label" parent="Panel/Content/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.74, 0.95, 0.87, 1)
+
+[node name="CloseDialogue" type="Button" parent="Panel/Content/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 34)
+layout_mode = 2
+text = "关闭  Esc"
+
+[node name="DialogueText" type="RichTextLabel" parent="Panel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 18
+scroll_following = true
+
+[node name="Collection" type="HBoxContainer" parent="Panel/Content"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 30)
+
+[node name="Collect" type="Button" parent="Panel/Content/Collection"]
+theme_type_variation = &"PrimaryAction"
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "记入案卷"
+
+[node name="CollectNote" type="Label" parent="Panel/Content/Collection"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.74, 0.95, 0.87, 1)
+
+[node name="Topics" type="HBoxContainer" parent="Panel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Actions" type="HBoxContainer" parent="Panel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 8
+custom_minimum_size = Vector2(0, 35)
+
+[node name="Present" type="Button" parent="Panel/Content/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "出示物证"
+
+[node name="Withdraw" type="Button" parent="Panel/Content/Actions"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "撤下"
+
+[node name="Verify" type="Button" parent="Panel/Content/Actions"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "核对预览与部署"
+
+[node name="ShownRecord" type="Label" parent="Panel/Content/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.74, 0.95, 0.87, 1)
+
+[node name="FreeQuestion" type="HBoxContainer" parent="Panel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Question" type="LineEdit" parent="Panel/Content/FreeQuestion"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+max_length = 300
+keep_editing_on_text_submit = true
+placeholder_text = "输入要问 NPC 的问题"
+
+[node name="SendQuestion" type="Button" parent="Panel/Content/FreeQuestion"]
+theme_type_variation = &"PrimaryAction"
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 36)
+layout_mode = 2
+disabled = true
+text = "发送"
+
+[node name="CancelQuestion" type="Button" parent="Panel/Content/FreeQuestion"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(80, 36)
+layout_mode = 2
+text = "取消等待"
+
+[node name="SlowReply" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 5.0
+one_shot = true
+
+[node name="ReplyDeadline" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 8.0
+one_shot = true

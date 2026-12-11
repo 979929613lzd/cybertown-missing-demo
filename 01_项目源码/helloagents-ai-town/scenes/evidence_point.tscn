@@ -1,0 +1,41 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/evidence_point.gd" id="1_evidence"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_reach"]
+radius = 38.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_marker"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+bg_color = Color(0.08, 0.12, 0.16, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.69, 0.75, 0.7, 1)
+
+[node name="EvidencePoint" type="Area2D"]
+collision_layer = 0
+script = ExtResource("1_evidence")
+
+[node name="Reach" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_reach")
+
+[node name="Marker" type="PanelContainer" parent="."]
+z_index = 3
+offset_left = -37.0
+offset_top = -44.0
+offset_right = 37.0
+offset_bottom = -21.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_marker")
+
+[node name="Title" type="Label" parent="Marker"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.94, 0.96, 0.91, 1)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1

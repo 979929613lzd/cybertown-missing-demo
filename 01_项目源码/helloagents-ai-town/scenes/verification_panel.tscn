@@ -1,0 +1,139 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/verification_panel.gd" id="1_verification"]
+
+[node name="VerificationPanel" type="Control"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_verification")
+
+[node name="Shade" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.025, 0.045, 0.07, 0.82)
+
+[node name="Frame" type="PanelContainer" parent="."]
+anchor_left = 0.1
+anchor_top = 0.065
+anchor_right = 0.9
+anchor_bottom = 0.935
+theme_type_variation = &"CasePanel"
+
+[node name="Content" type="VBoxContainer" parent="Frame"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="Frame/Content"]
+layout_mode = 2
+
+[node name="VerificationTitle" type="Label" parent="Frame/Content/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.74, 0.95, 0.87, 1)
+theme_override_font_sizes/font_size = 25
+
+[node name="CloseVerification" type="Button" parent="Frame/Content/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(114, 38)
+text = "返回  Esc"
+
+[node name="VerificationQuestion" type="Label" parent="Frame/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="WorkArea" type="HBoxContainer" parent="Frame/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="Judgment" type="VBoxContainer" parent="Frame/Content/WorkArea"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="SlotLabel" type="Label" parent="Frame/Content/WorkArea/Judgment"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "已选依据"
+
+[node name="Slots" type="VBoxContainer" parent="Frame/Content/WorkArea/Judgment"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ChoiceLabel" type="Label" parent="Frame/Content/WorkArea/Judgment"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "选择一种解释"
+
+[node name="Choices" type="VBoxContainer" parent="Frame/Content/WorkArea/Judgment"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Sources" type="VBoxContainer" parent="Frame/Content/WorkArea"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="SourceLabel" type="Label" parent="Frame/Content/WorkArea/Sources"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "案卷材料"
+
+[node name="SourceList" type="ItemList" parent="Frame/Content/WorkArea/Sources"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 142)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+
+[node name="SourceScroll" type="ScrollContainer" parent="Frame/Content/WorkArea/Sources"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 116)
+horizontal_scroll_mode = 0
+
+[node name="SourcePreview" type="Label" parent="Frame/Content/WorkArea/Sources/SourceScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+
+[node name="AddSource" type="Button" parent="Frame/Content/WorkArea/Sources"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+text = "用作依据"
+
+[node name="Footer" type="HBoxContainer" parent="Frame/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="VerificationStatus" type="Label" parent="Frame/Content/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.74, 0.95, 0.87, 1)
+autowrap_mode = 3
+
+[node name="SubmitVerification" type="Button" parent="Frame/Content/Footer"]
+theme_type_variation = &"PrimaryAction"
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(124, 38)
+text = "提交核验"

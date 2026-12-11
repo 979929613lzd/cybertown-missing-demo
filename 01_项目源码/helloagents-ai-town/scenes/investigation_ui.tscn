@@ -1,0 +1,217 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/investigation_ui.gd" id="1_investigation"]
+[ext_resource type="PackedScene" path="res://scenes/journal.tscn" id="2_journal"]
+[ext_resource type="PackedScene" path="res://scenes/verification_panel.tscn" id="3_verification"]
+[ext_resource type="PackedScene" path="res://scenes/review_panel.tscn" id="4_review"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_screen_tabs"]
+
+[node name="InvestigationUI" type="CanvasLayer"]
+layer = 2
+script = ExtResource("1_investigation")
+
+[node name="InvestigationHUD" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+anchor_right = 1.0
+offset_left = 18.0
+offset_top = 15.0
+offset_right = -18.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Task" type="PanelContainer" parent="InvestigationHUD"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"CaseHUD"
+
+[node name="Lines" type="VBoxContainer" parent="InvestigationHUD/Task"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="TaskLabel" type="Label" parent="InvestigationHUD/Task/Lines"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.67, 0.85, 0.8, 1)
+theme_override_font_sizes/font_size = 14
+text = "调查目标"
+
+[node name="Objective" type="Label" parent="InvestigationHUD/Task/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="Gap" type="Control" parent="InvestigationHUD"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Count" type="PanelContainer" parent="InvestigationHUD"]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"CaseHUD"
+
+[node name="Actions" type="VBoxContainer" parent="InvestigationHUD/Count"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="OpenJournal" type="Button" parent="InvestigationHUD/Count/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(112, 32)
+layout_mode = 2
+focus_mode = 0
+text = "案卷  [Tab]"
+
+[node name="EvidenceProgress" type="Label" parent="InvestigationHUD/Count/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.95, 0.87, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="InvestigationOverlay" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Shade" type="ColorRect" parent="InvestigationOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.025, 0.045, 0.07, 0.59)
+
+[node name="Center" type="CenterContainer" parent="InvestigationOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CardScroll" type="ScrollContainer" parent="InvestigationOverlay/Center"]
+unique_name_in_owner = true
+follow_focus = true
+
+[node name="Card" type="PanelContainer" parent="InvestigationOverlay/Center/CardScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+theme_type_variation = &"CasePanel"
+
+[node name="Content" type="VBoxContainer" parent="InvestigationOverlay/Center/CardScroll/Card"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CardHeading" type="Label" parent="InvestigationOverlay/Center/CardScroll/Card/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+text = "09:40  /  调查简报"
+
+[node name="CardTitle" type="Label" parent="InvestigationOverlay/Center/CardScroll/Card/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "消失的演示版本"
+
+[node name="ScreenTabs" type="HBoxContainer" parent="InvestigationOverlay/Center/CardScroll/Card/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ReviewButton" type="Button" parent="InvestigationOverlay/Center/CardScroll/Card/Content/ScreenTabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 36)
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_screen_tabs")
+text = "复盘"
+
+[node name="SyncButton" type="Button" parent="InvestigationOverlay/Center/CardScroll/Card/Content/ScreenTabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(112, 36)
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_screen_tabs")
+text = "同步记录"
+
+[node name="ReviewPanel" parent="InvestigationOverlay/Center/CardScroll/Card/Content" instance=ExtResource("4_review")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BodyScroll" type="ScrollContainer" parent="InvestigationOverlay/Center/CardScroll/Card/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 172)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="CardBody" type="Label" parent="InvestigationOverlay/Center/CardScroll/Card/Content/BodyScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.94, 0.95, 0.91, 1)
+theme_override_constants/line_spacing = 7
+theme_override_font_sizes/font_size = 19
+text = "李四「十点开始演示。程序打开直接进了看板，讲稿第一步却是概览。你帮我查一下，昨天改了什么，哪一步没对上？」"
+autowrap_mode = 3
+
+[node name="Footer" type="HBoxContainer" parent="InvestigationOverlay/Center/CardScroll/Card/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CardStatus" type="Label" parent="InvestigationOverlay/Center/CardScroll/Card/Content/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.73, 0.88, 0.83, 1)
+theme_override_font_sizes/font_size = 15
+text = "WASD 或方向键移动 · E 调查或交谈"
+
+[node name="StartButton" type="Button" parent="InvestigationOverlay/Center/CardScroll/Card/Content/Footer"]
+theme_type_variation = &"PrimaryAction"
+unique_name_in_owner = true
+custom_minimum_size = Vector2(112, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "开始调查"
+
+[node name="ExitButton" type="Button" parent="InvestigationOverlay/Center/CardScroll/Card/Content/Footer"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(112, 42)
+layout_mode = 2
+text = "返回桌面"
+
+[node name="RetryButton" type="Button" parent="InvestigationOverlay/Center/CardScroll/Card/Content/Footer"]
+theme_type_variation = &"PrimaryAction"
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(112, 42)
+layout_mode = 2
+text = "重试保存"
+
+[node name="CloseButton" type="Button" parent="InvestigationOverlay/Center/CardScroll/Card/Content/Footer"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(112, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "关闭  Esc"
+
+[node name="Journal" parent="." instance=ExtResource("2_journal")]
+
+[node name="VerificationPanel" parent="." instance=ExtResource("3_verification")]

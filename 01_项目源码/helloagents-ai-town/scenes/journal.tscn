@@ -1,0 +1,126 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/journal.gd" id="1_journal"]
+
+[node name="Journal" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_journal")
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.025, 0.045, 0.07, 0.67)
+
+[node name="Frame" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.12
+anchor_top = 0.1
+anchor_right = 0.88
+anchor_bottom = 0.9
+theme_type_variation = &"CasePanel"
+
+[node name="Content" type="VBoxContainer" parent="Frame"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Frame/Content"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Frame/Content/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.74, 0.95, 0.87, 1)
+theme_override_font_sizes/font_size = 28
+text = "调查案卷"
+
+[node name="CloseJournal" type="Button" parent="Frame/Content/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 40)
+layout_mode = 2
+text = "关闭  Esc"
+
+[node name="JournalTabs" type="TabBar" parent="Frame/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 2
+theme_override_font_sizes/font_size = 19
+
+[node name="JournalOverview" type="Label" parent="Frame/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="Materials" type="HBoxContainer" parent="Frame/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="EvidenceList" type="ItemList" parent="Frame/Content/Materials"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_constants/v_separation = 14
+
+[node name="Detail" type="VBoxContainer" parent="Frame/Content/Materials"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="RecordTitle" type="Label" parent="Frame/Content/Materials/Detail"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+
+[node name="RecordSource" type="Label" parent="Frame/Content/Materials/Detail"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.95, 0.87, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="DetailScroll" type="ScrollContainer" parent="Frame/Content/Materials/Detail"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="RecordBody" type="Label" parent="Frame/Content/Materials/Detail/DetailScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/line_spacing = 7
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="RelatedLinks" type="HFlowContainer" parent="Frame/Content/Materials/Detail"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Actions" type="HBoxContainer" parent="Frame/Content/Materials/Detail"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PreviousRecord" type="Button" parent="Frame/Content/Materials/Detail/Actions"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "返回上一份"
+
+[node name="RecordAction" type="Button" parent="Frame/Content/Materials/Detail/Actions"]
+theme_type_variation = &"PrimaryAction"
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
